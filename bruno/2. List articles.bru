@@ -1,0 +1,22 @@
+meta {
+  name: 2. List articles
+  type: http
+  seq: 2
+}
+
+get {
+  url: {{base_url}}/article/{{limit}}/{{offset}}
+  body: none
+  auth: none
+}
+
+vars:pre-request {
+  limit: 10
+  offset: 0
+}
+
+tests {
+  test('status is 200', () => expect(res.getStatus()).to.equal(200));
+  test('body is a list', () => expect(res.getBody()).to.be.an('array').that.is.not.empty);
+  test('total count is returned', () => expect(Number(res.getHeader('x-total-count'))).to.be.above(0));
+}

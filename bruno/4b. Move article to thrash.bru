@@ -1,0 +1,25 @@
+meta {
+  name: 4b. Move article to thrash
+  type: http
+  seq: 6
+}
+
+put {
+  url: {{base_url}}/article/{{article_id}}
+  body: json
+  auth: none
+}
+
+body:json {
+  {
+    "title": "Belajar Membuat REST API dengan Golang (Revisi)",
+    "content": "Artikel ini membahas cara membuat REST API sederhana menggunakan Golang dan MySQL. Pembahasan dimulai dari perancangan tabel, migrasi database, validasi data, sampai pengujian setiap endpoint menggunakan Postman agar hasilnya sesuai kebutuhan.",
+    "category": "Teknologi",
+    "status": "thrash"
+  }
+}
+
+tests {
+  test('status is 200', () => expect(res.getStatus()).to.equal(200));
+  test('body is empty object', () => expect(res.getBody()).to.eql({}));
+}

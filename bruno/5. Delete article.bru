@@ -1,0 +1,16 @@
+meta {
+  name: 5. Delete article
+  type: http
+  seq: 7
+}
+
+delete {
+  url: {{base_url}}/article/{{article_id}}
+  body: none
+  auth: none
+}
+
+tests {
+  test('status is 200', () => expect(res.getStatus()).to.equal(200));
+  test('body is empty object', () => expect(res.getBody()).to.eql({}));
+}

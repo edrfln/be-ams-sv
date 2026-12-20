@@ -1,0 +1,32 @@
+meta {
+  name: 1. Create article
+  type: http
+  seq: 1
+}
+
+post {
+  url: {{base_url}}/article/
+  body: json
+  auth: none
+}
+
+headers {
+  Accept-Language: id
+}
+
+body:json {
+  {
+    "title": "Test 1",
+    "content": "Lorem ipsum dolor sit amet, consectetur adipiscing elit. In vitae lacus et dolor maximus molestie. Nulla dignissim ligula non purus consectetur, at volutpat orci pharetra. Praesent consequat rutrum risus quis imperdiet. Nam faucibus eu enim eu placerat. Maecenas aliquet magna eget pellentesque vestibulum. Vestibulum non pulvinar leo, et consectetur ligula. Nullam massa risus, viverra vel congue non, vehicula et orci. Mauris eu ultrices sem. Aliquam id est odio. Phasellus sodales nulla sed nisl porta viverra. Phasellus luctus nec lectus a pharetra. Mauris tortor sem, rutrum non hendrerit eu, laoreet nec elit. Donec eleifend elit id enim malesuada finibus. Donec dignissim.",
+    "category": "Tech",
+    "status": "publish"
+  }
+}
+
+tests {
+  test('status is 201', () => expect(res.getStatus()).to.equal(201));
+  test('body is empty object', () => expect(res.getBody()).to.eql({}));
+  const location = res.getHeader('location');
+  test('Location has the new id', () => expect(location).to.match(/^\/article\/\d+$/));
+  bru.setVar('article_id', location.split('/').pop());
+}

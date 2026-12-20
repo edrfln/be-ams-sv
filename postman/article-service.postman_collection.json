@@ -1,0 +1,444 @@
+{
+  "info": {
+    "name": "Article Service",
+    "description": "Run the requests in order. Create saves the new id in article_id for the requests after it.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "1. Create article",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('status is 201', () => pm.response.to.have.status(201));",
+              "pm.test('body is empty object', () => pm.expect(pm.response.json()).to.eql({}));",
+              "const location = pm.response.headers.get('Location');",
+              "pm.test('Location has the new id', () => pm.expect(location).to.match(/^\\/article\\/\\d+$/));",
+              "pm.collectionVariables.set('article_id', location.split('/').pop());"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": {
+          "raw": "{{base_url}}/article/",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "article",
+            ""
+          ]
+        },
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"title\": \"Belajar Membuat REST API dengan Golang\",\n  \"content\": \"Artikel ini membahas cara membuat REST API sederhana menggunakan Golang dan MySQL. Pembahasan dimulai dari perancangan tabel, migrasi database, validasi data, sampai pengujian setiap endpoint menggunakan Postman agar hasilnya sesuai kebutuhan.\",\n  \"category\": \"Teknologi\",\n  \"status\": \"publish\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "2. List articles",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('status is 200', () => pm.response.to.have.status(200));",
+              "pm.test('body is a list', () => pm.expect(pm.response.json()).to.be.an('array').that.is.not.empty);",
+              "pm.test('total count is returned', () => pm.expect(Number(pm.response.headers.get('X-Total-Count'))).to.be.above(0));"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{base_url}}/article/10/0",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "article",
+            "10",
+            "0"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "2b. List articles by status",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('status is 200', () => pm.response.to.have.status(200));",
+              "pm.test('list is not empty', () => pm.expect(pm.response.json()).to.not.be.empty);",
+              "pm.test('every article is publish', () => pm.response.json().forEach((a) => pm.expect(a.status).to.eql('publish')));"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{base_url}}/article/10/0?status=publish",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "article",
+            "10",
+            "0"
+          ],
+          "query": [
+            {
+              "key": "status",
+              "value": "publish"
+            }
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "3. Get article by id",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('status is 200', () => pm.response.to.have.status(200));",
+              "pm.test('article has the saved data', () => {",
+              "  const article = pm.response.json();",
+              "  pm.expect(String(article.id)).to.eql(pm.collectionVariables.get('article_id'));",
+              "  pm.expect(article).to.include({ category: 'Teknologi', status: 'publish' });",
+              "});"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{base_url}}/article/{{article_id}}",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "article",
+            "{{article_id}}"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "4. Update article",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('status is 200', () => pm.response.to.have.status(200));",
+              "pm.test('body is empty object', () => pm.expect(pm.response.json()).to.eql({}));"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "PUT",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": {
+          "raw": "{{base_url}}/article/{{article_id}}",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "article",
+            "{{article_id}}"
+          ]
+        },
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"title\": \"Belajar Membuat REST API dengan Golang (Revisi)\",\n  \"content\": \"Artikel ini membahas cara membuat REST API sederhana menggunakan Golang dan MySQL. Pembahasan dimulai dari perancangan tabel, migrasi database, validasi data, sampai pengujian setiap endpoint menggunakan Postman agar hasilnya sesuai kebutuhan.\",\n  \"category\": \"Teknologi\",\n  \"status\": \"draft\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "4b. Move article to thrash",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('status is 200', () => pm.response.to.have.status(200));",
+              "pm.test('body is empty object', () => pm.expect(pm.response.json()).to.eql({}));"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "PUT",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": {
+          "raw": "{{base_url}}/article/{{article_id}}",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "article",
+            "{{article_id}}"
+          ]
+        },
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"title\": \"Belajar Membuat REST API dengan Golang (Revisi)\",\n  \"content\": \"Artikel ini membahas cara membuat REST API sederhana menggunakan Golang dan MySQL. Pembahasan dimulai dari perancangan tabel, migrasi database, validasi data, sampai pengujian setiap endpoint menggunakan Postman agar hasilnya sesuai kebutuhan.\",\n  \"category\": \"Teknologi\",\n  \"status\": \"thrash\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "5. Delete article",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('status is 200', () => pm.response.to.have.status(200));",
+              "pm.test('body is empty object', () => pm.expect(pm.response.json()).to.eql({}));"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "DELETE",
+        "header": [],
+        "url": {
+          "raw": "{{base_url}}/article/{{article_id}}",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "article",
+            "{{article_id}}"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Error cases",
+      "item": [
+        {
+          "name": "Create with invalid data",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('status is 422', () => pm.response.to.have.status(422));",
+                  "pm.test('every field has an error', () => pm.expect(pm.response.json().fields).to.have.all.keys('title', 'content', 'category', 'status'));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/article/",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "article",
+                ""
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"title\": \"Terlalu pendek\",\n  \"content\": \"Terlalu pendek\",\n  \"category\": \"ab\",\n  \"status\": \"archived\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Get deleted article",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('status is 404', () => pm.response.to.have.status(404));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/article/{{article_id}}",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "article",
+                "{{article_id}}"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "List with invalid limit",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('status is 400', () => pm.response.to.have.status(400));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/article/0/0",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "article",
+                "0",
+                "0"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Create with invalid data (Indonesian)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('status is 422', () => pm.response.to.have.status(422));",
+                  "pm.test('message is Indonesian', () => pm.expect(pm.response.json().fields.content).to.eql('Bagian ini setidaknya terdiri dari 200 karakter'));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Accept-Language",
+                "value": "id"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/article/",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "article",
+                ""
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"title\": \"Terlalu pendek\",\n  \"content\": \"Terlalu pendek\",\n  \"category\": \"ab\",\n  \"status\": \"archived\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": []
+        }
+      ]
+    }
+  ],
+  "variable": [
+    {
+      "key": "base_url",
+      "value": "http://localhost:8080"
+    },
+    {
+      "key": "article_id",
+      "value": "1"
+    }
+  ]
+}

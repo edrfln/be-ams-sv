@@ -1,0 +1,21 @@
+meta {
+  name: 2b. List articles by status
+  type: http
+  seq: 3
+}
+
+get {
+  url: {{base_url}}/article/{{limit}}/{{offset}}?status=publish
+  body: none
+  auth: none
+}
+
+params:query {
+  status: publish
+}
+
+tests {
+  test('status is 200', () => expect(res.getStatus()).to.equal(200));
+  test('list is not empty', () => expect(res.getBody()).to.not.be.empty);
+  test('every article is publish', () => res.getBody().forEach((a) => expect(a.status).to.equal('publish')));
+}

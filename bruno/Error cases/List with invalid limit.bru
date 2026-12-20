@@ -1,0 +1,15 @@
+meta {
+  name: List with invalid limit
+  type: http
+  seq: 3
+}
+
+get {
+  url: {{base_url}}/article/0/0
+  body: none
+  auth: none
+}
+
+tests {
+  test('status is 400', () => expect(res.getStatus()).to.equal(400));
+}

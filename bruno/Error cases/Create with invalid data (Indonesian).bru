@@ -1,0 +1,29 @@
+meta {
+  name: Create with invalid data (Indonesian)
+  type: http
+  seq: 4
+}
+
+post {
+  url: {{base_url}}/article/
+  body: json
+  auth: none
+}
+
+headers {
+  Accept-Language: id
+}
+
+body:json {
+  {
+    "title": "Terlalu pendek",
+    "content": "Terlalu pendek",
+    "category": "ab",
+    "status": "archived"
+  }
+}
+
+tests {
+  test('status is 422', () => expect(res.getStatus()).to.equal(422));
+  test('message is Indonesian', () => expect(res.getBody().fields.content).to.equal('Bagian ini setidaknya terdiri dari 200 karakter'));
+}
