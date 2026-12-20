@@ -1,9 +1,11 @@
 package handler
 
 import (
+	"bytes"
 	"context"
 	"encoding/json"
 	"errors"
+	"log/slog"
 	"net/http"
 	"net/http/httptest"
 	"strings"
@@ -186,5 +188,26 @@ func TestErrorsFollowAcceptLanguage(t *testing.T) {
 				t.Errorf("got  %s\nwant %s", got, tt.want)
 			}
 		})
+	}
+}
+
+func TestCancelledRequestIsNotAServerError(t *testing.T) {
+	var logs bytes.Buffer
+	previous := slog.Default()
+	slog.SetDefault(slog.New(slog.NewTextHandler(&logs, nil)))
+	t.Cleanup(func() { slog.SetDefault(previous) })
+
+	ctx, cancel := context.WithCancel(context.Background())
+	cancel()
+	mux := http.NewServeMux()
+	NewArticleHandler(service.NewArticleService(&stubRepository{err: context.Canceled})).RegisterRoutes(mux)
+	rec := httptest.NewRecorder()
+	mux.ServeHTTP(rec, httptest.NewRequest("GET", "/article/10/0", nil).WithContext(ctx))
+
+	if rec.Code != statusClientClosedRequest {
+		t.Errorf("got status %d, want %d", rec.Code, statusClientClosedRequest)
+	}
+	if logs.Len() != 0 {
+		t.Errorf("got log %q, want none", logs.String())
 	}
 }

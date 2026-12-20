@@ -1,6 +1,7 @@
 package handler
 
 import (
+	"context"
 	"encoding/json"
 	"errors"
 	"log/slog"
@@ -10,6 +11,8 @@ import (
 	"be-ams-sv/internal/modules/article/model"
 	"be-ams-sv/internal/modules/article/service"
 )
+
+const statusClientClosedRequest = 499
 
 type errorResponse struct {
 	Code   intl.Key          `json:"code"`
@@ -33,6 +36,8 @@ func writeError(w http.ResponseWriter, r *http.Request, err error) {
 		})
 	case errors.Is(err, model.ErrNotFound):
 		writeMessage(w, r, http.StatusNotFound, intl.ArticleNotFound)
+	case errors.Is(r.Context().Err(), context.Canceled):
+		w.WriteHeader(statusClientClosedRequest)
 	default:
 		slog.Error("request failed", "method", r.Method, "path", r.URL.Path, "error", err)
 		writeMessage(w, r, http.StatusInternalServerError, intl.InternalError)
