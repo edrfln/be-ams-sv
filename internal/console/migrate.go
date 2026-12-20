@@ -2,9 +2,11 @@ package console
 
 import (
 	"context"
+	"database/sql"
 	"errors"
 	"fmt"
 	"log"
+	"strings"
 
 	"github.com/golang-migrate/migrate/v4"
 	"github.com/golang-migrate/migrate/v4/database/mysql"
@@ -49,7 +51,17 @@ func runMigrate(ctx context.Context) error {
 	}
 	defer db.Close()
 
-	driver, err := mysql.WithInstance(db, &mysql.Config{})
+	conn, err := db.Conn(ctx)
+	if err != nil {
+		return fmt.Errorf("migration connection: %w", err)
+	}
+	defer conn.Close()
+
+	if err := allowTiDBMigrations(ctx, conn); err != nil {
+		return err
+	}
+
+	driver, err := mysql.WithConnection(ctx, conn, &mysql.Config{})
 	if err != nil {
 		return fmt.Errorf("migration driver: %w", err)
 	}
@@ -62,5 +74,20 @@ func runMigrate(ctx context.Context) error {
 	}
 
 	log.Println("migrations are up to date")
+	return nil
+}
+
+// golang-migrate uses SERIALIZABLE transactions, which TiDB rejects unless this check is off.
+func allowTiDBMigrations(ctx context.Context, conn *sql.Conn) error {
+	var version string
+	if err := conn.QueryRowContext(ctx, "SELECT VERSION()").Scan(&version); err != nil {
+		return fmt.Errorf("read database version: %w", err)
+	}
+	if !strings.Contains(version, "TiDB") {
+		return nil
+	}
+	if _, err := conn.ExecContext(ctx, "SET SESSION tidb_skip_isolation_level_check = 1"); err != nil {
+		return fmt.Errorf("configure TiDB session: %w", err)
+	}
 	return nil
 }
