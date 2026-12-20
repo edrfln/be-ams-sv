@@ -10,10 +10,10 @@ down:
 	docker compose down
 
 migrate:
-	go run ./cmd/migrate
+	go run . migrate
 
 run:
-	go run ./cmd/api
+	go run . server
 
 test:
 	go test ./...

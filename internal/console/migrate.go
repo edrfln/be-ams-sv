@@ -1,4 +1,4 @@
-package main
+package console
 
 import (
 	"context"
@@ -9,18 +9,24 @@ import (
 	"github.com/golang-migrate/migrate/v4"
 	"github.com/golang-migrate/migrate/v4/database/mysql"
 	_ "github.com/golang-migrate/migrate/v4/source/file"
+	"github.com/spf13/cobra"
 
 	"be-ams-sv/internal/config"
 	"be-ams-sv/internal/database"
 )
 
-func main() {
-	if err := run(context.Background()); err != nil {
-		log.Fatal(err)
+func newMigrateCommand() *cobra.Command {
+	return &cobra.Command{
+		Use:   "migrate",
+		Short: "Create the database and run pending migrations",
+		Args:  cobra.NoArgs,
+		RunE: func(cmd *cobra.Command, _ []string) error {
+			return runMigrate(cmd.Context())
+		},
 	}
 }
 
-func run(ctx context.Context) error {
+func runMigrate(ctx context.Context) error {
 	cfg, err := config.Load()
 	if err != nil {
 		return err
@@ -47,7 +53,7 @@ func run(ctx context.Context) error {
 	if err != nil {
 		return fmt.Errorf("migration driver: %w", err)
 	}
-	m, err := migrate.NewWithDatabaseInstance("file://migrations", "mysql", driver)
+	m, err := migrate.NewWithDatabaseInstance("file://migration", "mysql", driver)
 	if err != nil {
 		return fmt.Errorf("load migrations: %w", err)
 	}
