@@ -1,0 +1,6 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "framework": "go",
+  "buildCommand": "CGO_ENABLED=0 go build -o bin/app . && ./bin/app migrate",
+  "regions": ["sin1"]
+}
