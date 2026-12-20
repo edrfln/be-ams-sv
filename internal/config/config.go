@@ -7,6 +7,7 @@ import (
 
 type Config struct {
 	AppPort    string
+	CORSOrigin string
 	DBHost     string
 	DBPort     string
 	DBUser     string
@@ -17,6 +18,7 @@ type Config struct {
 func Load() (Config, error) {
 	cfg := Config{
 		AppPort:    getEnv("APP_PORT", "8080"),
+		CORSOrigin: getEnv("CORS_ORIGIN", "http://localhost:5173"),
 		DBHost:     getEnv("DB_HOST", "127.0.0.1"),
 		DBPort:     getEnv("DB_PORT", "3306"),
 		DBUser:     getEnv("DB_USER", "root"),
