@@ -1,0 +1,16 @@
+{
+  "required": "This field is required",
+  "min": "Please enter at least %s characters",
+  "max": "Please enter no more than %s characters",
+  "oneof": "Please choose one of: %s",
+  "invalid": "The value you entered is not valid",
+  "validation_failed": "Some fields need your attention",
+  "article_not_found": "Article not found",
+  "invalid_id": "Article ID must be a positive number",
+  "invalid_limit": "Limit must be between 1 and %d",
+  "invalid_status": "Status must be one of: %s",
+  "invalid_offset": "Offset must be 0 or more",
+  "invalid_json": "The request must be valid JSON",
+  "body_too_large": "The request is too large",
+  "internal_error": "Something went wrong. Please try again later"
+}

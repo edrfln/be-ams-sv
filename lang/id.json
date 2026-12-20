@@ -1,0 +1,16 @@
+{
+  "required": "Bagian ini wajib diisi",
+  "min": "Bagian ini setidaknya terdiri dari %s karakter",
+  "max": "Bagian ini tidak boleh lebih dari %s karakter",
+  "oneof": "Status yang tersedia adalah: %s",
+  "invalid": "Data yang anda masukkan tidak sah",
+  "validation_failed": "Validasi gagal",
+  "article_not_found": "Artikel tidak ditemukan",
+  "invalid_id": "ID harus berupa angka positif",
+  "invalid_limit": "Limit harus di antara 1 dan %d",
+  "invalid_status": "Status yang tersedia adalah: %s",
+  "invalid_offset": "Offset harus 0 atau lebih",
+  "invalid_json": "Isi request harus berupa JSON yang valid",
+  "body_too_large": "Isi request terlalu besar",
+  "internal_error": "Terjadi kesalahan pada server"
+}
