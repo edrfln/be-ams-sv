@@ -1,7 +1,7 @@
 -include .env
 export
 
-.PHONY: up down migrate run test
+.PHONY: up down migrate run dev test
 
 up:
 	docker compose up -d --wait
@@ -14,6 +14,9 @@ migrate:
 
 run:
 	go run . server
+
+dev:
+	air
 
 test:
 	go test ./...
