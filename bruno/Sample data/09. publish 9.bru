@@ -1,0 +1,24 @@
+meta {
+  name: 09. publish 9
+  type: http
+  seq: 9
+}
+
+post {
+  url: {{base_url}}/article/
+  body: json
+  auth: none
+}
+
+body:json {
+  {
+    "title": "Better sleep starts with a regular routine",
+    "content": "Going to bed at the same time every night helps more than sleeping late at the weekend. Keep the room dark and cool, and put your phone somewhere you cannot reach from bed.\n\nIf you cannot sleep, get up and read something calm for a while instead of watching the clock.",
+    "category": "Health",
+    "status": "publish"
+  }
+}
+
+tests {
+  test('status is 201', () => expect(res.getStatus()).to.equal(201));
+}

@@ -1,0 +1,24 @@
+meta {
+  name: 06. publish 6
+  type: http
+  seq: 6
+}
+
+post {
+  url: {{base_url}}/article/
+  body: json
+  auth: none
+}
+
+body:json {
+  {
+    "title": "Planning a weekend trip on a small budget",
+    "content": "A good weekend trip does not need a big budget. Choose a place you can reach in three hours, travel outside the busiest times, and book a simple room close to public transport.\n\nPlan one main activity for each day and leave the rest open. The unplanned parts are often the best ones.",
+    "category": "Travel",
+    "status": "publish"
+  }
+}
+
+tests {
+  test('status is 201', () => expect(res.getStatus()).to.equal(201));
+}

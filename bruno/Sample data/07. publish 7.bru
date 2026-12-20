@@ -1,0 +1,24 @@
+meta {
+  name: 07. publish 7
+  type: http
+  seq: 7
+}
+
+post {
+  url: {{base_url}}/article/
+  body: json
+  auth: none
+}
+
+body:json {
+  {
+    "title": "Testing API endpoints without writing code",
+    "content": "You can check an API long before its frontend exists. Save one request for every endpoint, add a short test to each, and run them in order.\n\nInclude the mistakes as well: missing fields, text that is too short, and an article that does not exist. Those are the cases users will find first.",
+    "category": "Technology",
+    "status": "publish"
+  }
+}
+
+tests {
+  test('status is 201', () => expect(res.getStatus()).to.equal(201));
+}

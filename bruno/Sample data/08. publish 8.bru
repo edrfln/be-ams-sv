@@ -1,0 +1,24 @@
+meta {
+  name: 08. publish 8
+  type: http
+  seq: 8
+}
+
+post {
+  url: {{base_url}}/article/
+  body: json
+  auth: none
+}
+
+body:json {
+  {
+    "title": "How small shops can start selling online",
+    "content": "Selling online can start small. Pick ten products that are easy to send, take clear photos in daylight, and write down the size, material and price of each one.\n\nAnswer questions quickly and keep a record of every order. After the first month, you will know which products deserve more attention.",
+    "category": "Business",
+    "status": "publish"
+  }
+}
+
+tests {
+  test('status is 201', () => expect(res.getStatus()).to.equal(201));
+}

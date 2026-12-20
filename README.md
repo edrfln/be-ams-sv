@@ -91,6 +91,12 @@ Use `code` in program logic, because it never changes with the language. `error`
 
 Import `postman/article-service.postman_collection.json` and run the requests in order. Create stores the new id for the requests after it. Change the `base_url` collection variable if the API is not on `http://localhost:8080`.
 
+## Bruno
+
+Open the `bruno/` folder as a collection and select the `LOC` environment. It has the same requests as the Postman collection.
+
+Run the `Sample data` folder to add 12 published, 3 draft and 2 trashed articles. Each run adds them again.
+
 ## Design decisions
 
 - `docs/schema.sql` is the manual version of the table. `make migrate` creates the same database and table from Go. Use one or the other on an empty server.

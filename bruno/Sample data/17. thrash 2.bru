@@ -1,0 +1,24 @@
+meta {
+  name: 17. thrash 2
+  type: http
+  seq: 17
+}
+
+post {
+  url: {{base_url}}/article/
+  body: json
+  auth: none
+}
+
+body:json {
+  {
+    "title": "Duplicate post that can be deleted forever",
+    "content": "This post is a duplicate and nobody needs it any more. It is in the trash so that you can test deleting an article permanently.\n\nThe app should ask you to confirm first. After you confirm, the article should disappear from the list, and opening its edit page should show a not found message.",
+    "category": "News",
+    "status": "thrash"
+  }
+}
+
+tests {
+  test('status is 201', () => expect(res.getStatus()).to.equal(201));
+}

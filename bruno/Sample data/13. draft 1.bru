@@ -1,0 +1,24 @@
+meta {
+  name: 13. draft 1
+  type: http
+  seq: 13
+}
+
+post {
+  url: {{base_url}}/article/
+  body: json
+  auth: none
+}
+
+body:json {
+  {
+    "title": "Notes about React state management",
+    "content": "These are unfinished notes about where to keep state in a React application. Data from the server belongs in a query cache, the current page belongs in the URL, and form input stays inside the form.\n\nStill to add: an example for each case and a short comparison with a global store.",
+    "category": "Technology",
+    "status": "draft"
+  }
+}
+
+tests {
+  test('status is 201', () => expect(res.getStatus()).to.equal(201));
+}

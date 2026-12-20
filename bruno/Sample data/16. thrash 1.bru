@@ -1,0 +1,24 @@
+meta {
+  name: 16. thrash 1
+  type: http
+  seq: 16
+}
+
+post {
+  url: {{base_url}}/article/
+  body: json
+  auth: none
+}
+
+body:json {
+  {
+    "title": "Old meeting notes from the last quarter",
+    "content": "These meeting notes are out of date and are kept in the trash. They describe plans from the last quarter that have since been finished, changed or cancelled.\n\nUse this post to test restoring an article. After you restore it, it should appear in the Drafts tab with the same content.",
+    "category": "Business",
+    "status": "thrash"
+  }
+}
+
+tests {
+  test('status is 201', () => expect(res.getStatus()).to.equal(201));
+}

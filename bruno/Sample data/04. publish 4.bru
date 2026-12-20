@@ -1,0 +1,24 @@
+meta {
+  name: 04. publish 4
+  type: http
+  seq: 4
+}
+
+post {
+  url: {{base_url}}/article/
+  body: json
+  auth: none
+}
+
+body:json {
+  {
+    "title": "A beginner guide to learning new languages",
+    "content": "Learning a language is easier when you use it every day, even for ten minutes. Begin with the words you need most often and listen before you worry about grammar.\n\nSpeak early, even with mistakes. A short conversation each week will show you which words to learn next.",
+    "category": "Education",
+    "status": "publish"
+  }
+}
+
+tests {
+  test('status is 201', () => expect(res.getStatus()).to.equal(201));
+}

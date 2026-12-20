@@ -1,0 +1,24 @@
+meta {
+  name: 14. draft 2
+  type: http
+  seq: 14
+}
+
+post {
+  url: {{base_url}}/article/
+  body: json
+  auth: none
+}
+
+body:json {
+  {
+    "title": "Ideas for a calmer morning routine",
+    "content": "A calm morning starts the evening before. Prepare your clothes, your bag and a simple breakfast, so there are fewer choices to make when you are still tired.\n\nStill to add: a ten minute version for busy days, and a few ideas for families with young children.",
+    "category": "Lifestyle",
+    "status": "draft"
+  }
+}
+
+tests {
+  test('status is 201', () => expect(res.getStatus()).to.equal(201));
+}

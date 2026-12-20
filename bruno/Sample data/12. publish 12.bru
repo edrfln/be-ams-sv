@@ -1,0 +1,24 @@
+meta {
+  name: 12. publish 12
+  type: http
+  seq: 12
+}
+
+post {
+  url: {{base_url}}/article/
+  body: json
+  auth: none
+}
+
+body:json {
+  {
+    "title": "A very long title to check that the table and the preview page still look right when a writer uses almost all of the two hundred characters that the API accepts for the title of one article today",
+    "content": "The title of this post is close to the limit of 200 characters. It should wrap onto more lines in the table and on the Preview page without pushing the action icons out of view.\n\nThe category is longer than usual as well, so you can check that column at the same time, on a desktop screen and on a phone.",
+    "category": "Layout and long text testing",
+    "status": "publish"
+  }
+}
+
+tests {
+  test('status is 201', () => expect(res.getStatus()).to.equal(201));
+}

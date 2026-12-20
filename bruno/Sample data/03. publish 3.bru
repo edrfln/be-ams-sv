@@ -1,0 +1,24 @@
+meta {
+  name: 03. publish 3
+  type: http
+  seq: 3
+}
+
+post {
+  url: {{base_url}}/article/
+  body: json
+  auth: none
+}
+
+body:json {
+  {
+    "title": "Five habits of productive remote teams",
+    "content": "Good remote teams rarely depend on more meetings. They write decisions down, agree on when to reply, and protect time for focused work.\n\nThey also share progress early and make it easy to ask for help. Start with one habit, keep it for two weeks, and only then add the next one.",
+    "category": "Business",
+    "status": "publish"
+  }
+}
+
+tests {
+  test('status is 201', () => expect(res.getStatus()).to.equal(201));
+}

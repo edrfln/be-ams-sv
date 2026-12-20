@@ -1,0 +1,24 @@
+meta {
+  name: 02. publish 2
+  type: http
+  seq: 2
+}
+
+post {
+  url: {{base_url}}/article/
+  body: json
+  auth: none
+}
+
+body:json {
+  {
+    "title": "Writing database migrations you can undo",
+    "content": "A migration changes a database in small, ordered steps. Every step should have a matching step that takes it back.\n\nThis guide explains how to write both directions, how to test them on your own computer, and what to check before you run them on a database that people already use.",
+    "category": "Technology",
+    "status": "publish"
+  }
+}
+
+tests {
+  test('status is 201', () => expect(res.getStatus()).to.equal(201));
+}

@@ -1,0 +1,24 @@
+meta {
+  name: 01. publish 1
+  type: http
+  seq: 1
+}
+
+post {
+  url: {{base_url}}/article/
+  body: json
+  auth: none
+}
+
+body:json {
+  {
+    "title": "How to build a REST API with Go and MySQL",
+    "content": "This article shows how to build a small REST API with Go and MySQL. We start with the table design, then write a migration and validate the data that users send.\n\nAfter that, we add the endpoints to create, list, update and delete articles. By the end, you will have a working API and a collection of requests to test it.",
+    "category": "Technology",
+    "status": "publish"
+  }
+}
+
+tests {
+  test('status is 201', () => expect(res.getStatus()).to.equal(201));
+}

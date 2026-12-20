@@ -1,0 +1,24 @@
+meta {
+  name: 11. publish 11
+  type: http
+  seq: 11
+}
+
+post {
+  url: {{base_url}}/article/
+  body: json
+  auth: none
+}
+
+body:json {
+  {
+    "title": "Check <b>HTML</b> & \"quotes\" are shown as text 🚀",
+    "content": "This post contains characters that can break a page when they are not handled safely: <b>bold tags</b>, <script>alert('test')</script>, an ampersand & some \"double quotes\".\n\nAll of them should appear exactly as they are written here, including the emoji 🚀 and the empty line between these two paragraphs.",
+    "category": "Testing",
+    "status": "publish"
+  }
+}
+
+tests {
+  test('status is 201', () => expect(res.getStatus()).to.equal(201));
+}

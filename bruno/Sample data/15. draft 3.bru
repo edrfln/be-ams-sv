@@ -1,0 +1,24 @@
+meta {
+  name: 15. draft 3
+  type: http
+  seq: 15
+}
+
+post {
+  url: {{base_url}}/article/
+  body: json
+  auth: none
+}
+
+body:json {
+  {
+    "title": "Local food worth trying on your next trip",
+    "content": "The best local food is often found far from the main square. Look for short menus, busy tables and places where people who live nearby go for lunch.\n\nStill to add: how to ask about ingredients when you have an allergy, and a list of useful phrases to learn before you travel.",
+    "category": "Travel",
+    "status": "draft"
+  }
+}
+
+tests {
+  test('status is 201', () => expect(res.getStatus()).to.equal(201));
+}
