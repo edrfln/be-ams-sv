@@ -21,6 +21,9 @@ func Open(ctx context.Context, cfg config.Config, dbName string) (*sql.DB, error
 	c.DBName = dbName
 	c.ParseTime = true
 	c.ClientFoundRows = true
+	if cfg.DBTLS {
+		c.TLSConfig = "true"
+	}
 
 	db, err := sql.Open("mysql", c.FormatDSN())
 	if err != nil {
