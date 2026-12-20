@@ -24,6 +24,10 @@ func run() error {
 		Short:         "Article service",
 		SilenceUsage:  true,
 		SilenceErrors: true,
+		Args:          cobra.NoArgs,
+		RunE: func(cmd *cobra.Command, _ []string) error {
+			return runServer(cmd.Context())
+		},
 	}
 	root.AddCommand(newServerCommand(), newMigrateCommand())
 	return root.ExecuteContext(ctx)
