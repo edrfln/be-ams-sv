@@ -191,23 +191,39 @@ func TestErrorsFollowAcceptLanguage(t *testing.T) {
 	}
 }
 
-func TestCancelledRequestIsNotAServerError(t *testing.T) {
-	var logs bytes.Buffer
-	previous := slog.Default()
-	slog.SetDefault(slog.New(slog.NewTextHandler(&logs, nil)))
-	t.Cleanup(func() { slog.SetDefault(previous) })
-
-	ctx, cancel := context.WithCancel(context.Background())
-	cancel()
-	mux := http.NewServeMux()
-	NewArticleHandler(service.NewArticleService(&stubRepository{err: context.Canceled})).RegisterRoutes(mux)
-	rec := httptest.NewRecorder()
-	mux.ServeHTTP(rec, httptest.NewRequest("GET", "/article/10/0", nil).WithContext(ctx))
-
-	if rec.Code != statusClientClosedRequest {
-		t.Errorf("got status %d, want %d", rec.Code, statusClientClosedRequest)
+func TestErrorsOnCancelledRequest(t *testing.T) {
+	tests := []struct {
+		name     string
+		err      error
+		wantCode int
+		wantLog  string
+	}{
+		{"cancelled query", context.Canceled, statusClientClosedRequest, ""},
+		{"database error", errors.New("table is full"), http.StatusInternalServerError, "table is full"},
 	}
-	if logs.Len() != 0 {
-		t.Errorf("got log %q, want none", logs.String())
+	for _, tt := range tests {
+		t.Run(tt.name, func(t *testing.T) {
+			var logs bytes.Buffer
+			previous := slog.Default()
+			slog.SetDefault(slog.New(slog.NewTextHandler(&logs, nil)))
+			t.Cleanup(func() { slog.SetDefault(previous) })
+
+			ctx, cancel := context.WithCancel(context.Background())
+			cancel()
+			mux := http.NewServeMux()
+			NewArticleHandler(service.NewArticleService(&stubRepository{err: tt.err})).RegisterRoutes(mux)
+			rec := httptest.NewRecorder()
+			mux.ServeHTTP(rec, httptest.NewRequest("GET", "/article/10/0", nil).WithContext(ctx))
+
+			if rec.Code != tt.wantCode {
+				t.Errorf("got status %d, want %d", rec.Code, tt.wantCode)
+			}
+			if tt.wantLog == "" && logs.Len() != 0 {
+				t.Errorf("got log %q, want none", logs.String())
+			}
+			if !strings.Contains(logs.String(), tt.wantLog) {
+				t.Errorf("got log %q, want it to contain %q", logs.String(), tt.wantLog)
+			}
+		})
 	}
 }

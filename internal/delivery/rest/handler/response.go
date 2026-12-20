@@ -36,7 +36,7 @@ func writeError(w http.ResponseWriter, r *http.Request, err error) {
 		})
 	case errors.Is(err, model.ErrNotFound):
 		writeMessage(w, r, http.StatusNotFound, intl.ArticleNotFound)
-	case errors.Is(r.Context().Err(), context.Canceled):
+	case errors.Is(err, context.Canceled) && r.Context().Err() != nil:
 		w.WriteHeader(statusClientClosedRequest)
 	default:
 		slog.Error("request failed", "method", r.Method, "path", r.URL.Path, "error", err)
